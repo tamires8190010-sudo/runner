@@ -1,0 +1,97 @@
+[gd_scene format=3 uid="uid://6dclxq5ox5lk"]
+
+[ext_resource type="Script" uid="uid://b1bvynvtgagkb" path="res://menu.gd" id="1_mae5d"]
+[ext_resource type="Texture2D" uid="uid://ltljs2rx6rl7" path="res://recursos/background.png" id="2_4hy44"]
+[ext_resource type="FontFile" uid="uid://cfwhwjr2c677l" path="res://recursos/PressStart2P-Regular.ttf" id="3_ytr4m"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_l48gv"]
+texture = ExtResource("2_4hy44")
+
+[sub_resource type="LabelSettings" id="LabelSettings_ecwwl"]
+font = ExtResource("3_ytr4m")
+font_size = 100
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kk3ma"]
+bg_color = Color(0, 0.5019608, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nrnbx"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_iqepy"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h1wq0"]
+bg_color = Color(0.6901961, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dwrpx"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g7jxm"]
+
+[node name="Menu" type="Control" unique_id=664210112]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_mae5d")
+
+[node name="fundo" type="Panel" parent="." unique_id=283582650]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_l48gv")
+
+[node name="Título" type="Label" parent="." unique_id=2124154909]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -300.0
+offset_right = 300.0
+offset_bottom = 100.0
+grow_horizontal = 2
+text = "Runner"
+label_settings = SubResource("LabelSettings_ecwwl")
+
+[node name="Botões" type="VBoxContainer" parent="." unique_id=478438110]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -44.0
+offset_top = -14.0
+offset_right = 44.0
+offset_bottom = 14.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 54
+alignment = 1
+
+[node name="Jogar" type="Button" parent="Botões" unique_id=541995220]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_ytr4m")
+theme_override_font_sizes/font_size = 61
+theme_override_styles/normal = SubResource("StyleBoxFlat_kk3ma")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_nrnbx")
+theme_override_styles/hover = SubResource("StyleBoxFlat_iqepy")
+button_mask = 0
+text = "Jogar
+"
+
+[node name="Sair" type="Button" parent="Botões" unique_id=390073780]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_focus_color = Color(0.6901961, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_ytr4m")
+theme_override_font_sizes/font_size = 60
+theme_override_styles/normal = SubResource("StyleBoxFlat_h1wq0")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_dwrpx")
+theme_override_styles/hover = SubResource("StyleBoxFlat_g7jxm")
+text = " Sair "
+
+[connection signal="pressed" from="Botões/Jogar" to="." method="_on_jogar_pressed"]
+[connection signal="pressed" from="Botões/Sair" to="." method="_on_sair_pressed"]
